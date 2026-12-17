@@ -1,0 +1,102 @@
+export const img = (id, w = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
+
+export const PH = {
+  cup: 'photo-1495474472287-4d71bcdd2085',
+  latte: 'photo-1509042239860-f550ce710b93',
+  beansCup: 'photo-1511920170033-f8396924c348',
+  topCup: 'photo-1447933601403-0c6688de566e',
+  shop: 'photo-1442512595331-e89e73853f31',
+  interior: 'photo-1501339847302-ac426a4a7cbb',
+  interior2: 'photo-1554118811-1e0d58224f24',
+  beans: 'photo-1559056199-641a0ac8b55e',
+  coffee: 'photo-1514432324607-a09d9b4aefdd',
+  iced: 'photo-1461023058943-07fcbe16d735',
+  iced2: 'photo-1517701604599-bb29b565090c',
+  art: 'photo-1541167760496-1628856ab772',
+  cappuccino: 'photo-1572442388796-11668a67e53d',
+  coldbrew: 'photo-1485808191679-5f86510681a2',
+  croissant: 'photo-1555507036-ab1f4038808a',
+  bread: 'photo-1509440159596-0249088772ff',
+  donut: 'photo-1551024601-bec78aea704b',
+  barista: 'photo-1504630083234-14187a9df0f5',
+  cafe: 'photo-1521017432531-fbd92d768814',
+  cafe2: 'photo-1453614512568-c4024d13c247',
+  matcha: 'photo-1515823064-d6e0c04616a7',
+  matcha2: 'photo-1536256263959-770b48d82b0a',
+  cookies: 'photo-1558961363-fa8fdf82db35',
+  dessert: 'photo-1488477181946-6428a0291777',
+  pour: 'photo-1497935586351-b67a49e012bf',
+}
+
+export const CATEGORIES = [
+  { id: 'hot', label: 'Hot', model: 'cup' },
+  { id: 'iced', label: 'Iced', model: 'iced' },
+  { id: 'tea', label: 'Matcha & Tea', model: 'glass' },
+  { id: 'bakery', label: 'Bakery', model: 'croissant' },
+]
+
+const m = (id, name, cat, price, img, desc, tags = []) => ({ id, name, cat, price, img, desc, tags })
+
+export const menu = [
+  m('espresso', 'Espresso', 'hot', 3.2, PH.topCup, 'Double shot of our Kiln House blend.', ['Signature']),
+  m('flat-white', 'Flat White', 'hot', 4.6, PH.art, 'Velvet milk, ristretto shots.', ['Popular']),
+  m('cappuccino', 'Cappuccino', 'hot', 4.4, PH.cappuccino, 'Equal parts espresso, milk and foam.'),
+  m('pour-over', 'Pour Over', 'hot', 5.5, PH.pour, 'Single origin, brewed to order.', ['Single origin']),
+  m('ember-mocha', 'Ember Mocha', 'hot', 5.2, PH.latte, 'Dark chocolate, smoked sea salt.', ['New']),
+  m('cold-brew', 'Cold Brew', 'iced', 4.8, PH.coldbrew, 'Steeped 18 hours. Smooth and bold.', ['Popular']),
+  m('iced-latte', 'Iced Latte', 'iced', 5.0, PH.iced, 'Espresso over milk and ice.'),
+  m('tonic', 'Espresso Tonic', 'iced', 5.4, PH.iced2, 'Bright espresso, tonic, orange peel.', ['New']),
+  m('matcha-latte', 'Matcha Latte', 'tea', 5.2, PH.matcha, 'Ceremonial grade, oat milk.', ['Popular']),
+  m('iced-matcha', 'Iced Matcha', 'tea', 5.4, PH.matcha2, 'Whisked matcha over ice.'),
+  m('chai', 'Spiced Chai', 'tea', 4.6, PH.cup, 'House chai, steamed milk.'),
+  m('croissant', 'Butter Croissant', 'bakery', 3.8, PH.croissant, 'Laminated in-house daily.', ['Popular']),
+  m('sourdough', 'Sourdough Toast', 'bakery', 6.5, PH.bread, 'Cultured butter, sea salt.'),
+  m('cookie', 'Brown Butter Cookie', 'bakery', 3.2, PH.cookies, 'Dark chocolate, flaky salt.'),
+  m('donut', 'Glazed Donut', 'bakery', 3.6, PH.donut, 'Brioche dough, vanilla glaze.'),
+]
+
+export const SIZES = [
+  { value: 'S', label: 'Small · 8oz', add: 0 },
+  { value: 'M', label: 'Medium · 12oz', add: 0.6 },
+  { value: 'L', label: 'Large · 16oz', add: 1.1 },
+]
+export const MILKS = ['Whole', 'Oat', 'Almond', 'Skim', 'None']
+export const EXTRAS = [
+  { value: 'shot', label: 'Extra shot', add: 0.9 },
+  { value: 'vanilla', label: 'Vanilla syrup', add: 0.6 },
+  { value: 'caramel', label: 'Caramel', add: 0.6 },
+]
+
+export const beans = [
+  { id: 'kiln-house', name: 'Kiln House', origin: 'Brazil · Colombia', roast: 'Medium', notes: ['Cocoa', 'Hazelnut', 'Caramel'], price: 18, color: '#d98e4a', score: 85 },
+  { id: 'yirgacheffe', name: 'Yirgacheffe', origin: 'Ethiopia', roast: 'Light', notes: ['Jasmine', 'Bergamot', 'Peach'], price: 22, color: '#c9b26a', score: 89 },
+  { id: 'huila', name: 'Huila Reserve', origin: 'Colombia', roast: 'Medium', notes: ['Red apple', 'Panela', 'Orange'], price: 21, color: '#b85c3c', score: 87 },
+  { id: 'ember-dark', name: 'Ember Dark', origin: 'Sumatra', roast: 'Dark', notes: ['Smoke', 'Molasses', 'Cedar'], price: 19, color: '#5a3e2e', score: 84 },
+  { id: 'nyeri', name: 'Nyeri AA', origin: 'Kenya', roast: 'Light', notes: ['Blackcurrant', 'Grapefruit', 'Honey'], price: 24, color: '#8e3b46', score: 90 },
+  { id: 'antigua', name: 'Antigua', origin: 'Guatemala', roast: 'Medium', notes: ['Milk chocolate', 'Almond', 'Plum'], price: 20, color: '#7c8a5a', score: 86 },
+  { id: 'decaf', name: 'Night Shift Decaf', origin: 'Mexico', roast: 'Medium', notes: ['Toffee', 'Walnut', 'Cocoa'], price: 19, color: '#4d6378', score: 84 },
+  { id: 'espresso-blend', name: 'Forge Espresso', origin: 'Brazil · Ethiopia', roast: 'Medium-Dark', notes: ['Dark cherry', 'Fudge', 'Spice'], price: 20, color: '#2a1c14', score: 86 },
+]
+export const GRINDS = ['Whole bean', 'Espresso', 'Moka pot', 'Pour over', 'French press']
+export const BAG_SIZES = [
+  { value: '250g', label: '250g', mult: 1 },
+  { value: '500g', label: '500g', mult: 1.8 },
+  { value: '1kg', label: '1kg', mult: 3.2 },
+]
+
+export const origins = [
+  { name: 'Ethiopia', lat: 9, lon: 39, note: 'Floral, bright' },
+  { name: 'Kenya', lat: 0, lon: 37.5, note: 'Juicy, berry' },
+  { name: 'Colombia', lat: 4.5, lon: -74, note: 'Sweet, balanced' },
+  { name: 'Guatemala', lat: 15, lon: -90, note: 'Chocolate, nutty' },
+  { name: 'Brazil', lat: -15, lon: -47, note: 'Nutty, low acid' },
+  { name: 'Sumatra', lat: 0, lon: 101, note: 'Earthy, heavy' },
+]
+
+export const locations = [
+  { id: 'soho', name: 'Soho', addr: '41 Greek St, London', hours: '7:00 – 18:00', img: PH.interior },
+  { id: 'shoreditch', name: 'Shoreditch', addr: '12 Redchurch St, London', hours: '7:30 – 19:00', img: PH.cafe },
+  { id: 'notting', name: 'Notting Hill', addr: '88 Portobello Rd, London', hours: '8:00 – 17:00', img: PH.interior2 },
+]
+
+export const TIMES = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00']
