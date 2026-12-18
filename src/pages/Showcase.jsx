@@ -23,10 +23,10 @@ export default function Showcase() {
           <div className="flex items-center gap-3">
             <span className="font-display text-6xl">Kiln<span className="text-accent">.</span></span>
           </div>
-          <span className="rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-white">3D · React · Three.js</span>
+          <span className="rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-white">Real photo · React · Motion</span>
         </div>
         <p className="mt-6 max-w-[390px] font-display text-[24px] font-light leading-snug text-paper-100/85">
-          Coffee roaster concept. Full 3D, order ahead, table booking.
+          Coffee roaster concept. Real photos in 3D, order ahead, table booking.
         </p>
       </div>
 

@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Clock, Flame, MapPin, Plus, Sprout, Coffee } from 'lucide-react'
 import { CupPour } from '../components/RealCup'
 import OriginCarousel from '../components/OriginCarousel'
-import { BeanRainScene, MenuModelScene, CupScene } from '../components/three/Scenes'
+import { MenuStage, RoastBackdrop, TurningLatte } from '../components/RealKiln'
 import { Button, Tabs } from '../components/ui/Controls'
 import { CountUp, Magnetic, Reveal, SplitText, VelocityMarquee } from '../components/ui/Motion'
 import BeanCard from '../components/BeanCard'
@@ -133,7 +133,7 @@ function MenuPreview() {
         <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
           <div className="relative h-[380px] overflow-hidden rounded-[32px] bg-ink-950 sm:h-[480px]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,#5a3e2e,#120b08_70%)]" />
-            <MenuModelScene model={model} />
+            <MenuStage model={model} />
             <span className="glass absolute bottom-4 left-4 rounded-full px-4 py-2 text-xs text-paper-50">Move your cursor to tilt</span>
           </div>
           <div className="space-y-3">
@@ -171,7 +171,7 @@ function Craft() {
   ]
   return (
     <section className="grain relative overflow-hidden bg-ink-900 py-28 text-paper-50 sm:py-40">
-      <BeanRainScene />
+      <RoastBackdrop />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#1b120d_75%)]" />
       <div className="container-x pointer-events-none relative z-[2] text-center">
         <p className="eyebrow justify-center text-accent">The craft</p>
@@ -295,7 +295,7 @@ function CTA() {
     <section className="px-3 pb-3 sm:px-5 sm:pb-5">
       <div className="grain relative overflow-hidden rounded-[40px] bg-ink-900 py-28 text-paper-50 sm:py-36">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(217,142,74,.3),transparent_55%)]" />
-        <CupScene />
+        <TurningLatte className="pointer-events-none absolute left-1/2 top-1/2 w-[150vw] max-w-[1100px] -translate-x-1/2 -translate-y-1/2 opacity-30 sm:w-[90vw]" />
         <div className="container-x pointer-events-none relative z-[2] text-center">
           <h2 className="h-display mx-auto max-w-3xl text-6xl sm:text-9xl">
             Your cup is <span className="italic text-accent">waiting.</span>

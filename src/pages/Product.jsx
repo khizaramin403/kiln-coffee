@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Minus, Plus, Repeat, Truck } from 'lucide-react'
@@ -10,7 +10,7 @@ import { BAG_SIZES, beans, GRINDS, img, PH } from '../data/menu'
 import { money, useApp } from '../context/AppContext'
 import NotFound from './NotFound'
 
-const BagScene = lazy(() => import('../components/three/Scenes').then((m) => ({ default: m.BagScene })))
+import { PrintedBag } from '../components/RealKiln'
 
 export default function Product() {
   const { id } = useParams()
@@ -48,10 +48,8 @@ function ProductView({ id }) {
               <div className="relative h-[420px] overflow-hidden rounded-[32px] sm:h-[560px]" style={{ background: `radial-gradient(circle at 50% 45%, ${p.color}66, #120b08 70%)` }}>
                 {media === '3d' ? (
                   <>
-                    <Suspense fallback={null}>
-                      <BagScene product={p} />
-                    </Suspense>
-                    <span className="glass pointer-events-none absolute bottom-4 left-4 rounded-full px-4 py-2 text-xs">Drag to rotate · 3D bag</span>
+                    <PrintedBag product={p} className="absolute inset-0" />
+                    <span className="glass pointer-events-none absolute bottom-4 left-4 rounded-full px-4 py-2 text-xs">Move to tilt · printed to order</span>
                   </>
                 ) : (
                   <motion.div key={media} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="absolute inset-0">
@@ -69,7 +67,7 @@ function ProductView({ id }) {
                   </button>
                 ))}
                 <button role="tab" aria-selected={media === '3d'} onClick={() => setMedia('3d')} className={`grid size-16 place-items-center rounded-2xl border-2 bg-white/5 text-xs font-semibold uppercase tracking-wider transition sm:size-20 ${media === '3d' ? 'border-accent' : 'border-transparent hover:border-white/30'}`}>
-                  3D bag
+                  The bag
                 </button>
               </div>
             </div>

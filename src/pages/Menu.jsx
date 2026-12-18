@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus, Search } from 'lucide-react'
 import { PageHeader } from '../components/layout/Layout'
-import { MenuModelScene } from '../components/three/Scenes'
+import { MenuStage } from '../components/RealKiln'
 import { Button, Checkbox, Select, Tabs } from '../components/ui/Controls'
 import { Modal } from '../components/ui/Overlays'
 import { CATEGORIES, EXTRAS, img, menu, MILKS, SIZES } from '../data/menu'
@@ -23,7 +23,7 @@ export default function Menu() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="relative h-[300px] overflow-hidden rounded-[32px] bg-ink-950 sm:h-[420px] lg:h-[560px]">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,#5a3e2e,#120b08_70%)]" />
-              <MenuModelScene model={model} />
+              <MenuStage model={model} caption={false} />
               <p className="absolute bottom-5 left-6 font-display text-3xl text-paper-50">{cat === 'all' ? 'Everything' : CATEGORIES.find((c) => c.id === cat).label}</p>
             </div>
           </div>

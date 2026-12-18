@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { CalendarCheck, Check } from 'lucide-react'
 import { PageHeader } from '../components/layout/Layout'
@@ -7,7 +7,7 @@ import { Modal } from '../components/ui/Overlays'
 import { locations, TIMES } from '../data/menu'
 import { useApp } from '../context/AppContext'
 
-const FloorPlanScene = lazy(() => import('../components/three/Scenes').then((m) => ({ default: m.FloorPlanScene })))
+import { RoomBooking } from '../components/RealKiln'
 const TABLES_META = [2, 2, 2, 4, 4, 4, 4, 6, 2]
 
 // deterministic "availability" from the chosen slot
@@ -34,7 +34,7 @@ export default function Reserve() {
   const submit = (e) => {
     e.preventDefault()
     const er = {}
-    if (!sel) er.table = 'Pick a table on the plan'
+    if (!sel) er.table = 'Pick a table in the room'
     if (form.name.trim().length < 2) er.name = 'Your name, please'
     if (!/^\S+@\S+\.\S+$/.test(form.email)) er.email = 'A valid email, please'
     setErr(er)
@@ -62,9 +62,7 @@ export default function Reserve() {
               </div>
             </div>
             <div className="relative mt-5 h-[420px] overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_50%_40%,#3b281d,#120b08_75%)] sm:h-[560px]">
-              <Suspense fallback={<div className="grid h-full place-items-center text-paper-200/60">Loading floor plan…</div>}>
-                <FloorPlanScene taken={taken} selected={sel} onSelect={setTable} />
-              </Suspense>
+              <RoomBooking taken={taken} selected={sel} onSelect={setTable} />
               <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap gap-2 text-xs">
                 {[
                   ['bg-paper-300', 'Free'],
@@ -78,6 +76,7 @@ export default function Reserve() {
               </div>
               <p className="glass pointer-events-none absolute bottom-4 left-4 rounded-full px-4 py-2 text-xs text-paper-50">
                 {sel ? `Table ${sel} selected` : 'Tap a free table'}
+                <span className="sm:hidden"> · swipe to look around</span>
               </p>
             </div>
           </div>
