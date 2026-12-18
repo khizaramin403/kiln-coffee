@@ -91,12 +91,12 @@ export const BAG_SIZES = [
 ]
 
 export const origins = [
-  { name: 'Ethiopia', lat: 9, lon: 39, note: 'Floral, bright' },
-  { name: 'Kenya', lat: 0, lon: 37.5, note: 'Juicy, berry' },
-  { name: 'Colombia', lat: 4.5, lon: -74, note: 'Sweet, balanced' },
-  { name: 'Guatemala', lat: 15, lon: -90, note: 'Chocolate, nutty' },
-  { name: 'Brazil', lat: -15, lon: -47, note: 'Nutty, low acid' },
-  { name: 'Sumatra', lat: 0, lon: 101, note: 'Earthy, heavy' },
+  { name: 'Ethiopia', lat: 9, lon: 39, note: 'Floral, bright', img: 'photo-1775434657007-549ae5d21bd4', region: 'Yirgacheffe', altitude: '1,950 m', process: 'Washed' },
+  { name: 'Kenya', lat: 0, lon: 37.5, note: 'Juicy, berry', img: 'photo-1515694590185-73647ba02c10', region: 'Nyeri', altitude: '1,800 m', process: 'Double washed' },
+  { name: 'Colombia', lat: 4.5, lon: -74, note: 'Sweet, balanced', img: 'photo-1633437805600-2c58bf56663c', region: 'Huila', altitude: '1,700 m', process: 'Washed' },
+  { name: 'Guatemala', lat: 15, lon: -90, note: 'Chocolate, nutty', img: 'photo-1559556064-4161b6be179b', region: 'Huehuetenango', altitude: '1,650 m', process: 'Washed' },
+  { name: 'Brazil', lat: -15, lon: -47, note: 'Nutty, low acid', img: 'photo-1762686852371-763b689910b2', region: 'Cerrado Mineiro', altitude: '1,100 m', process: 'Natural' },
+  { name: 'Sumatra', lat: 0, lon: 101, note: 'Earthy, heavy', img: 'photo-1772228616071-aa344913b93e', region: 'Aceh', altitude: '1,500 m', process: 'Wet hulled' },
 ]
 
 export const locations = [

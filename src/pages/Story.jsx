@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PageHeader } from '../components/layout/Layout'
-import { GlobeScene } from '../components/three/Scenes'
+import OriginCarousel from '../components/OriginCarousel'
 import { ImageReveal, ParallaxImg, Reveal, ScrollText } from '../components/ui/Motion'
 import { img, origins, PH } from '../data/menu'
 
@@ -45,8 +45,8 @@ export default function Story() {
 
       <section className="relative overflow-hidden bg-ink-950 py-24 text-paper-50 sm:py-32">
         <div className="container-x grid items-center gap-10 lg:grid-cols-2">
-          <div className="relative order-2 h-[420px] sm:h-[540px] lg:order-1">
-            <GlobeScene points={origins} active={active} onSelect={setActive} />
+          <div className="relative order-2 min-w-0 lg:order-1">
+            <OriginCarousel active={active} onChange={setActive} />
           </div>
           <div className="order-1 lg:order-2">
             <p className="eyebrow text-accent">Where we buy</p>

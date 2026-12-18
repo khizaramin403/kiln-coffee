@@ -2,7 +2,9 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Clock, Flame, MapPin, Plus, Sprout, Coffee } from 'lucide-react'
-import { HeroScene, BeanRainScene, MenuModelScene, GlobeScene, CupScene } from '../components/three/Scenes'
+import { CupPour } from '../components/RealCup'
+import OriginCarousel from '../components/OriginCarousel'
+import { BeanRainScene, MenuModelScene, CupScene } from '../components/three/Scenes'
 import { Button, Tabs } from '../components/ui/Controls'
 import { CountUp, Magnetic, Reveal, SplitText, VelocityMarquee } from '../components/ui/Motion'
 import BeanCard from '../components/BeanCard'
@@ -31,15 +33,13 @@ function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const o1 = useTransform(scrollYProgress, [0, 0.35], [1, 0])
   const y1 = useTransform(scrollYProgress, [0, 0.4], ['0%', '-25%'])
-  const o2 = useTransform(scrollYProgress, [0.45, 0.65], [0, 1])
-  const y2 = useTransform(scrollYProgress, [0.45, 0.7], [50, 0])
+  const o2 = useTransform(scrollYProgress, [0.82, 0.95], [0, 1])
+  const y2 = useTransform(scrollYProgress, [0.82, 0.97], [50, 0])
   return (
-    <section ref={ref} className="relative h-[210vh] bg-ink-950">
+    <section ref={ref} className="relative h-[300vh] bg-ink-950">
       <div className="grain sticky top-0 h-[100svh] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_55%,#3b281d_0%,#1b120d_45%,#120b08_80%)]" />
-        <div className="absolute inset-0">
-          <HeroScene progress={scrollYProgress} />
-        </div>
+        <CupPour progress={scrollYProgress} />
         <motion.div style={{ opacity: o1, y: y1 }} className="container-x pointer-events-none relative z-[2] flex h-full flex-col justify-center pt-20 text-paper-50 max-md:justify-start max-md:pt-32">
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="eyebrow text-accent">
             Small batch roasters · London
@@ -67,9 +67,10 @@ function Hero() {
             </Button>
           </motion.div>
         </motion.div>
-        <motion.div style={{ opacity: o2, y: y2 }} className="container-x pointer-events-none absolute inset-x-0 bottom-[14vh] z-[2] text-paper-50">
-          <p className="h-display max-w-md text-5xl sm:text-7xl">
-            Latte art, <span className="italic text-accent">every cup.</span>
+        <motion.div style={{ opacity: o2, y: y2 }} className="container-x pointer-events-none absolute inset-0 z-[4] flex flex-col items-center justify-center text-center text-ink-950">
+          <p className="eyebrow text-ink-950/70">Poured fresh since 2014</p>
+          <p className="h-display mt-4 max-w-3xl text-6xl sm:text-8xl">
+            Every cup, <span className="italic">poured by hand.</span>
           </p>
         </motion.div>
         <div className="absolute bottom-8 right-8 z-[2] hidden items-center gap-6 text-xs text-paper-200/60 lg:flex">
@@ -232,7 +233,7 @@ function Origins() {
           <h2 className="h-display mt-4 text-6xl sm:text-7xl">
             <SplitText text="Grown on the coffee belt" italic={[3, 4]} />
           </h2>
-          <p className="mt-5 max-w-sm text-paper-100/60">Tap an origin to spin the globe.</p>
+          <p className="mt-5 max-w-sm text-paper-100/60">Six farms, bought direct. Tap an origin or swipe through the farms.</p>
           <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {origins.map((o, i) => (
               <button key={o.name} onClick={() => setActive(i)} className={`rounded-2xl border p-4 text-left transition ${i === active ? 'border-accent bg-accent/15' : 'border-paper-100/10 hover:border-paper-100/30'}`}>
@@ -242,8 +243,8 @@ function Origins() {
             ))}
           </div>
         </div>
-        <div className="relative h-[420px] sm:h-[560px]">
-          <GlobeScene points={origins} active={active} onSelect={setActive} />
+        <div className="relative min-w-0">
+          <OriginCarousel active={active} onChange={setActive} />
         </div>
       </div>
     </section>

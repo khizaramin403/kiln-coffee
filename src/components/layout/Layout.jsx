@@ -91,7 +91,7 @@ export function Navbar() {
                 </Button>
               </Magnetic>
             </div>
-            <button onClick={() => setOpen(true)} aria-label="Open menu" className="grid size-10 place-items-center rounded-full bg-white/10 lg:hidden">
+            <button onClick={() => setOpen(true)} aria-label="Open menu" className="grid size-10 place-items-center rounded-full bg-white/10 transition duration-300 hover:rotate-90 hover:bg-accent hover:text-ink-950 active:scale-90 lg:hidden">
               <Menu size={18} />
             </button>
           </div>
@@ -101,7 +101,7 @@ export function Navbar() {
       <Drawer open={open} onClose={() => setOpen(false)} dark className="flex flex-col">
         <div className="flex items-center justify-between p-6">
           <Logo />
-          <button onClick={() => setOpen(false)} aria-label="Close menu" className="grid size-11 place-items-center rounded-full bg-white/10">
+          <button onClick={() => setOpen(false)} aria-label="Close menu" className="grid size-11 place-items-center rounded-full bg-white/10 transition duration-300 hover:rotate-90 hover:bg-accent hover:text-ink-950">
             <X size={18} />
           </button>
         </div>
