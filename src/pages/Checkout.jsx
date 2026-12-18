@@ -63,7 +63,7 @@ export default function Checkout() {
     <section className="bg-paper-50 pb-20 pt-32">
       <div className="container-x">
         <h1 className="h-display text-6xl sm:text-7xl">Checkout</h1>
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_380px]">
+        <div className="mt-10 grid gap-8 grid-cols-1 lg:grid-cols-[1fr_380px]">
           <form id="co" onSubmit={submit} noValidate className="space-y-6 rounded-[28px] bg-white p-7 ring-1 ring-ink-900/5 sm:p-10">
             <Tabs tabs={[{ value: 'pickup', label: 'Pickup' }, { value: 'delivery', label: 'Delivery' }]} value={mode} onChange={setMode} />
             {mode === 'pickup' ? (

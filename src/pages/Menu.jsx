@@ -19,7 +19,7 @@ export default function Menu() {
     <>
       <PageHeader eyebrow="Order ahead · ready in 6 min" title="The menu" italic={[1]} />
       <section className="bg-paper-50 py-12 sm:py-16">
-        <div className="container-x grid gap-10 lg:grid-cols-[420px_1fr]">
+        <div className="container-x grid gap-10 grid-cols-1 lg:grid-cols-[420px_1fr]">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="relative h-[300px] overflow-hidden rounded-[32px] bg-ink-950 sm:h-[420px] lg:h-[560px]">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,#5a3e2e,#120b08_70%)]" />

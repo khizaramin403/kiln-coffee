@@ -2,10 +2,11 @@ import { lazy, Suspense, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Minus, Plus, Repeat, Truck } from 'lucide-react'
-import { BagArt } from '../components/layout/Layout'
+import BeanCard from '../components/BeanCard'
+import { Photo } from '../components/Photo'
 import { Button, Select, Tabs } from '../components/ui/Controls'
 import { Reveal } from '../components/ui/Motion'
-import { BAG_SIZES, beans, GRINDS } from '../data/menu'
+import { BAG_SIZES, beans, GRINDS, img, PH } from '../data/menu'
 import { money, useApp } from '../context/AppContext'
 import NotFound from './NotFound'
 
@@ -13,6 +14,10 @@ const BagScene = lazy(() => import('../components/three/Scenes').then((m) => ({ 
 
 export default function Product() {
   const { id } = useParams()
+  return <ProductView key={id} id={id} />
+}
+
+function ProductView({ id }) {
   const p = beans.find((b) => b.id === id)
   const { addToCart } = useApp()
   const [size, setSize] = useState('250g')
@@ -20,6 +25,7 @@ export default function Product() {
   const [plan, setPlan] = useState('once')
   const [every, setEvery] = useState('2 weeks')
   const [qty, setQty] = useState(1)
+  const [media, setMedia] = useState('photo')
   if (!p) return <NotFound />
   const mult = BAG_SIZES.find((s) => s.value === size).mult
   const unit = +(p.price * mult * (plan === 'sub' ? 0.9 : 1)).toFixed(2)
@@ -38,11 +44,34 @@ export default function Product() {
             <ArrowLeft size={16} /> All beans
           </Link>
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-2">
-            <div className="relative h-[420px] overflow-hidden rounded-[32px] sm:h-[560px]" style={{ background: `radial-gradient(circle at 50% 45%, ${p.color}66, #120b08 70%)` }}>
-              <Suspense fallback={null}>
-                <BagScene product={p} />
-              </Suspense>
-              <span className="glass pointer-events-none absolute bottom-4 left-4 rounded-full px-4 py-2 text-xs">Drag to rotate</span>
+            <div>
+              <div className="relative h-[420px] overflow-hidden rounded-[32px] sm:h-[560px]" style={{ background: `radial-gradient(circle at 50% 45%, ${p.color}66, #120b08 70%)` }}>
+                {media === '3d' ? (
+                  <>
+                    <Suspense fallback={null}>
+                      <BagScene product={p} />
+                    </Suspense>
+                    <span className="glass pointer-events-none absolute bottom-4 left-4 rounded-full px-4 py-2 text-xs">Drag to rotate · 3D bag</span>
+                  </>
+                ) : (
+                  <motion.div key={media} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="absolute inset-0">
+                    <Photo id={media === 'photo' ? p.img : PH.roaster} alt={media === 'photo' ? `${p.name} beans` : 'Beans cooling after the roast'} eager w={1400} sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0" />
+                  </motion.div>
+                )}
+              </div>
+              <div className="mt-3 flex gap-2" role="tablist" aria-label="Product media">
+                {[
+                  ['photo', p.img, 'Beans'],
+                  ['roast', PH.roaster, 'Roastery'],
+                ].map(([k, pid, l]) => (
+                  <button key={k} role="tab" aria-selected={media === k} aria-label={l} onClick={() => setMedia(k)} className={`relative size-16 overflow-hidden rounded-2xl border-2 transition sm:size-20 ${media === k ? 'border-accent' : 'border-transparent opacity-70 hover:opacity-100'}`}>
+                    <Photo id={pid} alt="" w={200} sizes="80px" className="absolute inset-0" />
+                  </button>
+                ))}
+                <button role="tab" aria-selected={media === '3d'} onClick={() => setMedia('3d')} className={`grid size-16 place-items-center rounded-2xl border-2 bg-white/5 text-xs font-semibold uppercase tracking-wider transition sm:size-20 ${media === '3d' ? 'border-accent' : 'border-transparent hover:border-white/30'}`}>
+                  3D bag
+                </button>
+              </div>
             </div>
             <div>
               <p className="eyebrow text-accent">
@@ -94,7 +123,7 @@ export default function Product() {
                     variant="light"
                     size="lg"
                     className="flex-1"
-                    onClick={() => addToCart({ id: p.id, name: p.name, price: unit, color: p.color, options: { size, grind, plan: plan === 'sub' ? `Every ${every}` : '' } }, qty)}
+                    onClick={() => addToCart({ id: p.id, name: p.name, price: unit, color: p.color, img: img(p.img, 200), options: { size, grind, plan: plan === 'sub' ? `Every ${every}` : '' } }, qty)}
                   >
                     Add to bag · {money(unit * qty)}
                   </Button>
@@ -146,13 +175,7 @@ export default function Product() {
           </h2>
           <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {others.map((b) => (
-              <Link key={b.id} to={`/shop/${b.id}`} className="group rounded-3xl bg-white p-4 ring-1 ring-ink-900/5">
-                <div className="grid aspect-square place-items-center rounded-2xl" style={{ background: `radial-gradient(circle, ${b.color}44, #f4ebdf 70%)` }}>
-                  <BagArt p={b} className="h-[75%] transition duration-500 group-hover:scale-105" />
-                </div>
-                <p className="mt-3 font-display text-xl">{b.name}</p>
-                <p className="text-sm text-ink-600">{money(b.price)}</p>
-              </Link>
+              <BeanCard key={b.id} b={b} compact />
             ))}
           </div>
         </div>

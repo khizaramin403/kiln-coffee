@@ -4,8 +4,8 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Clock, Flame, MapPin, Plus, Sprout, Coffee } from 'lucide-react'
 import { HeroScene, BeanRainScene, MenuModelScene, GlobeScene, CupScene } from '../components/three/Scenes'
 import { Button, Tabs } from '../components/ui/Controls'
-import { CountUp, Magnetic, Reveal, SplitText, TiltCard, VelocityMarquee } from '../components/ui/Motion'
-import { BagArt } from '../components/layout/Layout'
+import { CountUp, Magnetic, Reveal, SplitText, VelocityMarquee } from '../components/ui/Motion'
+import BeanCard from '../components/BeanCard'
 import { beans, CATEGORIES, img, menu, origins, PH } from '../data/menu'
 import { money, useApp } from '../context/AppContext'
 
@@ -129,7 +129,7 @@ function MenuPreview() {
         <div className="mt-8 overflow-x-auto no-scrollbar">
           <Tabs tabs={CATEGORIES.map((c) => ({ value: c.id, label: c.label }))} value={cat} onChange={setCat} />
         </div>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
           <div className="relative h-[380px] overflow-hidden rounded-[32px] bg-ink-950 sm:h-[480px]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,#5a3e2e,#120b08_70%)]" />
             <MenuModelScene model={model} />
@@ -213,20 +213,7 @@ function ShopTeaser() {
         <div className="no-scrollbar -mx-5 mt-12 flex snap-x gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
           {beans.slice(0, 4).map((b, i) => (
             <Reveal key={b.id} delay={i * 0.08} className="w-[70vw] shrink-0 snap-start sm:w-auto">
-              <TiltCard className="rounded-[28px]" max={8}>
-                <Link to={`/shop/${b.id}`} className="group block rounded-[28px] bg-white p-5 ring-1 ring-ink-900/5">
-                  <div className="grid aspect-square place-items-center rounded-3xl" style={{ background: `radial-gradient(circle at 50% 40%, ${b.color}55, #f4ebdf 70%)` }}>
-                    <BagArt p={b} className="h-[78%] drop-shadow-2xl transition duration-700 group-hover:-rotate-3 group-hover:scale-105" />
-                  </div>
-                  <div className="mt-4 flex items-start justify-between">
-                    <div>
-                      <p className="font-display text-2xl">{b.name}</p>
-                      <p className="text-sm text-ink-600">{b.notes.join(' · ')}</p>
-                    </div>
-                    <p className="font-semibold">{money(b.price)}</p>
-                  </div>
-                </Link>
-              </TiltCard>
+              <BeanCard b={b} />
             </Reveal>
           ))}
         </div>

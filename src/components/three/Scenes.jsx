@@ -1,4 +1,5 @@
 import { Suspense, useMemo, useRef, useState } from 'react'
+import Boundary from './Boundary'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, Float, Html, OrbitControls, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
@@ -6,16 +7,21 @@ import { AnimatePresence } from 'framer-motion'
 import { Bag, BeanRain, BeanSwarm, Croissant, Cup, Globe, IcedGlass, MatchaGlass, Steam } from './Models'
 import { useInView, useIsMobile } from '../../hooks/useMisc'
 
-export function LazyCanvas({ children, className = '', camera, shadows = false, ...rest }) {
+/** Respect the OS reduced-motion setting: render on demand instead of every frame */
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export function LazyCanvas({ children, fallback = null, className = '', camera, shadows = false, ...rest }) {
   const [ref, inView] = useInView({ rootMargin: '300px' })
   const mounted = useRef(false)
   if (inView) mounted.current = true
   return (
     <div ref={ref} className={className}>
       {mounted.current && (
-        <Canvas frameloop={inView ? 'always' : 'never'} dpr={[1, 1.6]} camera={camera} shadows={shadows} gl={{ antialias: true, alpha: true }} {...rest}>
-          <Suspense fallback={null}>{children}</Suspense>
-        </Canvas>
+        <Boundary fallback={fallback}>
+          <Canvas frameloop={!inView ? 'never' : REDUCED ? 'demand' : 'always'} dpr={[1, 1.6]} camera={camera} shadows={shadows} gl={{ antialias: true, alpha: true }} {...rest}>
+            <Suspense fallback={null}>{children}</Suspense>
+          </Canvas>
+        </Boundary>
       )}
     </div>
   )
@@ -54,17 +60,19 @@ function HeroRig({ progress }) {
 export function HeroScene({ progress }) {
   const mobile = useIsMobile()
   return (
-    <Canvas dpr={[1, mobile ? 1.4 : 1.8]} shadows camera={{ position: [0, 2.2, 9], fov: mobile ? 46 : 32 }} gl={{ antialias: true, alpha: true }}>
-      <Lights />
-      <group position={[mobile ? 0 : 2.5, mobile ? -0.2 : -0.5, 0]} scale={mobile ? 0.72 : 0.92}>
-        <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.5}>
-          <HeroRig progress={progress} />
-        </Float>
-        <BeanSwarm count={mobile ? 34 : 60} radius={2.6} spread={progress} />
-        <ContactShadows position={[0, -0.4, 0]} opacity={0.5} scale={8} blur={2.6} color="#000" />
-      </group>
-      <Sparkles count={40} scale={[14, 8, 6]} size={2.5} speed={0.3} color="#ffb070" opacity={0.6} />
-    </Canvas>
+    <Boundary fallback={null}>
+      <Canvas dpr={[1, mobile ? 1.4 : 1.8]} shadows camera={{ position: [0, 2.2, 9], fov: mobile ? 46 : 32 }} gl={{ antialias: true, alpha: true }}>
+        <Lights />
+        <group position={[mobile ? 0 : 2.5, mobile ? -0.2 : -0.5, 0]} scale={mobile ? 0.72 : 0.92}>
+          <Float speed={1.4} rotationIntensity={0.15} floatIntensity={0.5}>
+            <HeroRig progress={progress} />
+          </Float>
+          <BeanSwarm count={mobile ? 34 : 60} radius={2.6} spread={progress} />
+          <ContactShadows position={[0, -0.4, 0]} opacity={0.5} scale={8} blur={2.6} color="#000" />
+        </group>
+        <Sparkles count={40} scale={[14, 8, 6]} size={2.5} speed={0.3} color="#ffb070" opacity={0.6} />
+      </Canvas>
+    </Boundary>
   )
 }
 
@@ -153,14 +161,16 @@ export function GlobeScene({ points, active, onSelect }) {
 /* ───────── product bag viewer ───────── */
 export function BagScene({ product }) {
   return (
-    <Canvas shadows dpr={[1, 1.8]} camera={{ position: [0, 0.6, 5.5], fov: 38 }} gl={{ alpha: true }}>
-      <Lights />
-      <Float speed={1.5} floatIntensity={0.6} rotationIntensity={0.2}>
-        <Bag name={product.name} origin={product.origin} roast={product.roast} color={product.color} />
-      </Float>
-      <ContactShadows position={[0, -1.6, 0]} opacity={0.5} scale={6} blur={2.4} />
-      <OrbitControls enablePan={false} enableZoom={false} autoRotate autoRotateSpeed={1.2} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.8} />
-    </Canvas>
+    <Boundary fallback={null}>
+      <Canvas shadows dpr={[1, 1.8]} camera={{ position: [0, 0.6, 5.5], fov: 38 }} gl={{ alpha: true }}>
+        <Lights />
+        <Float speed={1.5} floatIntensity={0.6} rotationIntensity={0.2}>
+          <Bag name={product.name} origin={product.origin} roast={product.roast} color={product.color} />
+        </Float>
+        <ContactShadows position={[0, -1.6, 0]} opacity={0.5} scale={6} blur={2.4} />
+        <OrbitControls enablePan={false} enableZoom={false} autoRotate autoRotateSpeed={1.2} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.8} />
+      </Canvas>
+    </Boundary>
   )
 }
 
@@ -227,7 +237,9 @@ function Table({ t, state, onClick }) {
         </mesh>
       ))}
       <Html position={[0, 1.15, 0]} center distanceFactor={12} zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
-        <div className={`rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${state === 'selected' ? 'bg-accent text-white' : state === 'taken' ? 'bg-ink-800/80 text-paper-300/60' : 'bg-paper-50 text-ink-900'}`}>
+        <div
+          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${state === 'selected' ? 'bg-accent text-white' : state === 'taken' ? 'bg-ink-800/80 text-paper-300/60' : 'bg-paper-50 text-ink-900'}`}
+        >
           T{t.id} · {t.seats}
         </div>
       </Html>
@@ -269,7 +281,11 @@ function Room() {
         <boxGeometry args={[0.9, 0.6, 0.5]} />
         <meshStandardMaterial color="#c0c0c0" metalness={0.8} roughness={0.25} />
       </mesh>
-      {[[-5.4, -3.4], [5.4, 3.4], [0, 3.5]].map(([x, z], i) => (
+      {[
+        [-5.4, -3.4],
+        [5.4, 3.4],
+        [0, 3.5],
+      ].map(([x, z], i) => (
         <group key={i} position={[x, 0, z]}>
           <mesh position={[0, 0.25, 0]}>
             <cylinderGeometry args={[0.22, 0.18, 0.5, 16]} />
@@ -297,16 +313,28 @@ function PlanRig() {
 export function FloorPlanScene({ taken = [], selected, onSelect }) {
   const mobile = useIsMobile()
   return (
-    <Canvas shadows dpr={[1, 1.7]} camera={{ position: [0, mobile ? 20 : 11, mobile ? 14 : 9], fov: mobile ? 40 : 40 }} gl={{ alpha: true }}>
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[4, 10, 6]} intensity={2} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} color="#ffe2c4" />
-      <pointLight position={[0, 4, 0]} intensity={8} color="#ffb070" />
-      <PlanRig />
-      <Room />
-      {TABLES.map((t) => (
-        <Table key={t.id} t={t} state={taken.includes(t.id) ? 'taken' : selected === t.id ? 'selected' : 'free'} onClick={onSelect} />
-      ))}
-    </Canvas>
+    <Boundary fallback={null}>
+      <Canvas shadows dpr={[1, 1.7]} camera={{ position: [0, mobile ? 20 : 11, mobile ? 14 : 9], fov: mobile ? 40 : 40 }} gl={{ alpha: true }}>
+        <ambientLight intensity={0.5} />
+        <directionalLight
+          position={[4, 10, 6]}
+          intensity={2}
+          castShadow
+          shadow-mapSize={[1024, 1024]}
+          shadow-camera-left={-8}
+          shadow-camera-right={8}
+          shadow-camera-top={8}
+          shadow-camera-bottom={-8}
+          color="#ffe2c4"
+        />
+        <pointLight position={[0, 4, 0]} intensity={8} color="#ffb070" />
+        <PlanRig />
+        <Room />
+        {TABLES.map((t) => (
+          <Table key={t.id} t={t} state={taken.includes(t.id) ? 'taken' : selected === t.id ? 'selected' : 'free'} onClick={onSelect} />
+        ))}
+      </Canvas>
+    </Boundary>
   )
 }
 

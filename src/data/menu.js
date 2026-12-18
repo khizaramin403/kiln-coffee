@@ -1,6 +1,12 @@
 export const img = (id, w = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
 
+export const srcSet = (id) => [480, 800, 1200, 1600].map((w) => `${img(id, w)} ${w}w`).join(', ')
+
 export const PH = {
+  roaster: 'photo-1607681034540-2c46cc71896d',
+  roaster2: 'photo-1561986810-4f3ba2f46ceb',
+  grinder: 'photo-1573628684835-ca186702bbde',
+  pouch: 'photo-1790861286814-0fcb8ed0a4c9',
   cup: 'photo-1495474472287-4d71bcdd2085',
   latte: 'photo-1509042239860-f550ce710b93',
   beansCup: 'photo-1511920170033-f8396924c348',
@@ -68,14 +74,14 @@ export const EXTRAS = [
 ]
 
 export const beans = [
-  { id: 'kiln-house', name: 'Kiln House', origin: 'Brazil · Colombia', roast: 'Medium', notes: ['Cocoa', 'Hazelnut', 'Caramel'], price: 18, color: '#d98e4a', score: 85 },
-  { id: 'yirgacheffe', name: 'Yirgacheffe', origin: 'Ethiopia', roast: 'Light', notes: ['Jasmine', 'Bergamot', 'Peach'], price: 22, color: '#c9b26a', score: 89 },
-  { id: 'huila', name: 'Huila Reserve', origin: 'Colombia', roast: 'Medium', notes: ['Red apple', 'Panela', 'Orange'], price: 21, color: '#b85c3c', score: 87 },
-  { id: 'ember-dark', name: 'Ember Dark', origin: 'Sumatra', roast: 'Dark', notes: ['Smoke', 'Molasses', 'Cedar'], price: 19, color: '#5a3e2e', score: 84 },
-  { id: 'nyeri', name: 'Nyeri AA', origin: 'Kenya', roast: 'Light', notes: ['Blackcurrant', 'Grapefruit', 'Honey'], price: 24, color: '#8e3b46', score: 90 },
-  { id: 'antigua', name: 'Antigua', origin: 'Guatemala', roast: 'Medium', notes: ['Milk chocolate', 'Almond', 'Plum'], price: 20, color: '#7c8a5a', score: 86 },
-  { id: 'decaf', name: 'Night Shift Decaf', origin: 'Mexico', roast: 'Medium', notes: ['Toffee', 'Walnut', 'Cocoa'], price: 19, color: '#4d6378', score: 84 },
-  { id: 'espresso-blend', name: 'Forge Espresso', origin: 'Brazil · Ethiopia', roast: 'Medium-Dark', notes: ['Dark cherry', 'Fudge', 'Spice'], price: 20, color: '#2a1c14', score: 86 },
+  { id: 'kiln-house', img: 'photo-1675306408031-a9aad9f23308', name: 'Kiln House', origin: 'Brazil · Colombia', roast: 'Medium', notes: ['Cocoa', 'Hazelnut', 'Caramel'], price: 18, color: '#d98e4a', score: 85 },
+  { id: 'yirgacheffe', img: 'photo-1540965555-ef9a836372ed', name: 'Yirgacheffe', origin: 'Ethiopia', roast: 'Light', notes: ['Jasmine', 'Bergamot', 'Peach'], price: 22, color: '#c9b26a', score: 89 },
+  { id: 'huila', img: 'photo-1587734195503-904fca47e0e9', name: 'Huila Reserve', origin: 'Colombia', roast: 'Medium', notes: ['Red apple', 'Panela', 'Orange'], price: 21, color: '#b85c3c', score: 87 },
+  { id: 'ember-dark', img: 'photo-1683309137827-1d7dc7ed7649', name: 'Ember Dark', origin: 'Sumatra', roast: 'Dark', notes: ['Smoke', 'Molasses', 'Cedar'], price: 19, color: '#5a3e2e', score: 84 },
+  { id: 'nyeri', img: 'photo-1692296113053-76f240e5ce33', name: 'Nyeri AA', origin: 'Kenya', roast: 'Light', notes: ['Blackcurrant', 'Grapefruit', 'Honey'], price: 24, color: '#8e3b46', score: 90 },
+  { id: 'antigua', img: 'photo-1612487458970-564127ec86f5', name: 'Antigua', origin: 'Guatemala', roast: 'Medium', notes: ['Milk chocolate', 'Almond', 'Plum'], price: 20, color: '#7c8a5a', score: 86 },
+  { id: 'decaf', img: 'photo-1524350876685-274059332603', name: 'Night Shift Decaf', origin: 'Mexico', roast: 'Medium', notes: ['Toffee', 'Walnut', 'Cocoa'], price: 19, color: '#4d6378', score: 84 },
+  { id: 'espresso-blend', img: 'photo-1625021659159-f63f546d74a7', name: 'Forge Espresso', origin: 'Brazil · Ethiopia', roast: 'Medium-Dark', notes: ['Dark cherry', 'Fudge', 'Spice'], price: 20, color: '#2a1c14', score: 86 },
 ]
 export const GRINDS = ['Whole bean', 'Espresso', 'Moka pot', 'Pour over', 'French press']
 export const BAG_SIZES = [

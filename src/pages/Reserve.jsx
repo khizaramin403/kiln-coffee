@@ -48,7 +48,7 @@ export default function Reserve() {
     <>
       <PageHeader eyebrow="Free · up to 6 guests" title="Book a table" italic={[2]} />
       <section className="bg-paper-50 py-12 sm:py-16">
-        <div className="container-x grid gap-8 lg:grid-cols-[1fr_400px]">
+        <div className="container-x grid gap-8 grid-cols-1 lg:grid-cols-[1fr_400px]">
           <div>
             <div className="grid gap-3 rounded-[28px] bg-white p-4 ring-1 ring-ink-900/5 sm:grid-cols-4">
               <Select label="Café" value={loc} onChange={setLoc} options={locations.map((l) => ({ value: l.id, label: l.name }))} />

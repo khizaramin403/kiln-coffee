@@ -290,34 +290,3 @@ export function PageHeader({ eyebrow, title, italic = [], children, scene, class
   )
 }
 
-/** Flat illustrated coffee bag for product cards */
-export function BagArt({ p, className = '' }) {
-  return (
-    <svg viewBox="0 0 200 260" className={className} aria-hidden>
-      <defs>
-        <linearGradient id={`g${p.id}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#1b120d" />
-          <stop offset=".5" stopColor="#2a1c14" />
-          <stop offset="1" stopColor="#1b120d" />
-        </linearGradient>
-      </defs>
-      <path d="M30 34 L170 34 L176 240 Q100 252 24 240 Z" fill={`url(#g${p.id})`} />
-      <rect x="28" y="22" width="144" height="18" rx="3" fill="#120b08" />
-      <rect x="50" y="78" width="100" height="130" rx="6" fill="#f4ebdf" />
-      <rect x="50" y="78" width="100" height="40" rx="6" fill={p.color} />
-      <text x="100" y="104" textAnchor="middle" fontFamily="Instrument Serif, serif" fontStyle="italic" fontSize="20" fill="#f4ebdf">
-        Kiln
-      </text>
-      <text x="100" y="146" textAnchor="middle" fontFamily="Instrument Serif, serif" fontSize="15" fill="#1b120d">
-        {p.name}
-      </text>
-      <text x="100" y="166" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="7" letterSpacing="1.5" fill="#7a5643">
-        {p.origin.toUpperCase()}
-      </text>
-      <text x="100" y="190" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="7" letterSpacing="1.5" fill="#7a5643">
-        {p.roast.toUpperCase()} ROAST
-      </text>
-      <circle cx="140" cy="58" r="6" fill="#3b281d" />
-    </svg>
-  )
-}
