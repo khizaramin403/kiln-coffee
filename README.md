@@ -14,7 +14,7 @@ React · Three.js · Framer Motion · Tailwind CSS
 
 ## Overview
 
-Kiln is a portfolio concept for a specialty coffee brand. The brief was **3D everywhere**. Every major section has an interactive Three.js scene, all built in code (no downloaded models), and the site still works as a real café front: menu ordering, bean shop, cart, checkout and table reservations.
+Kiln is a portfolio concept for a specialty coffee brand. The brief was **3D everywhere, with real coffee**. The hero is a real cappuccino that pours into the next section, and the rest of the site uses interactive Three.js scenes built in code. It still works as a real café front: menu ordering, bean shop, cart, checkout and table reservations.
 
 > Frontend only. Data lives in `src/data/`, and the cart is stored in `localStorage`. Ready to connect to a POS or e-commerce backend.
 
@@ -22,10 +22,10 @@ Kiln is a portfolio concept for a specialty coffee brand. The brief was **3D eve
 
 | Scene | Where | What it does |
 |---|---|---|
-| **Latte cup + steam** | Home hero | Lathe-modelled cup with a canvas-drawn latte art texture, GLSL steam shader and 60 orbiting coffee beans. Scroll and the cursor rotate it |
+| **The pour** | Home hero | A real cappuccino photo: the cup lifts off its saucer, tips, and its stream floods the screen into the next section's colour |
 | **Bean rain** | Home "The craft" | Falling instanced beans that move away from the cursor |
 | **Menu switcher** | Home, Menu | Morphs between a hot cup, iced coffee (glass, layers, ice), matcha glass and a croissant, by category |
-| **Coffee globe** | Home, Story | Dotted globe with the coffee belt highlighted. Click an origin and it spins there |
+| **Farm coverflow** | Home, Story | Swiper 3D coverflow of the six farms we buy from (real photos, altitude, process), synced with the origin buttons |
 | **3D coffee bag** | Product page, "3D bag" tab | Bag with a printed label generated per product. Drag to rotate |
 | **3D floor plan** | Reserve | The café in 3D. Tables show live availability and you click one to book it |
 
@@ -35,7 +35,7 @@ Kiln is a portfolio concept for a specialty coffee brand. The brief was **3D eve
 - **Shop:** real bean photography on every product, roast filter, sort, product pages with grind, bag size, one-time or subscription (save 10%)
 - **Cart drawer, then checkout:** pickup or delivery, validated form, order confirmation
 - **Reserve:** café, date, time, guests, a table picked on the 3D plan, booking code
-- **Story:** roasting process and origin globe. **Visit:** locations, contact form, FAQ
+- **Story:** roasting process and the farm coverflow. **Visit:** locations, contact form, FAQ
 - Smooth scroll, split-text reveals, velocity marquee, tilt cards, magnetic buttons, page transitions
 - Fully responsive with a mobile drawer menu and lighter 3D on phones
 
